@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple 零售店 — 探索、选购、学习</title>
+<meta name="description" content="到访 Apple 零售店，探索最新产品，参加 Today at Apple 课程，获取 Genius Bar 技术支持。">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-alt: #f5f5f7;
+    --text: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --accent: #0071e3;
+    --accent-hover: #0077ed;
+    --card-bg: #ffffff;
+    --border: #d2d2d7;
+    --nav-bg: rgba(251, 251, 253, 0.8);
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 8px 40px rgba(0, 0, 0, 0.14);
+    --radius: 18px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000;
+      --bg-alt: #161617;
+      --text: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --card-bg: #1d1d1f;
+      --border: #424245;
+      --nav-bg: rgba(22, 22, 23, 0.8);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+      --shadow-hover: 0 8px 40px rgba(0, 0, 0, 0.7);
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro SC", "SF Pro Display",
+      "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img, svg { max-width: 100%; display: block; }
+
+  /* ===== 导航栏 ===== */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1024px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 22px; height: 48px;
+  }
+  .nav-logo svg { height: 20px; width: auto; fill: var(--text); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--text); font-size: 13px; opacity: 0.85;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; text-decoration: none; }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* ===== Hero ===== */
+  .hero {
+    background: var(--bg-alt);
+    text-align: center;
+    padding: 96px 22px 0;
+    overflow: hidden;
+  }
+  .hero-eyebrow {
+    font-size: 17px; font-weight: 600; color: var(--accent);
+    letter-spacing: 0.01em; margin-bottom: 8px;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 72px);
+    font-weight: 700; letter-spacing: -0.02em; line-height: 1.05;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: clamp(18px, 2.5vw, 24px);
+    color: var(--text-secondary);
+    max-width: 640px; margin: 0 auto 32px;
+  }
+  .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 64px; }
+  .btn {
+    display: inline-block; padding: 12px 28px; border-radius: 980px;
+    font-size: 17px; font-weight: 500; cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    border: none;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
+  .btn-secondary {
+    background: transparent; color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+  .btn-secondary:hover { background: var(--accent); color: #fff; text-decoration: none; }
+  .hero-visual { max-width: 900px; margin: 0 auto; }
+  .hero-visual svg { width: 100%; height: auto; border-radius: var(--radius) var(--radius) 0 0; box-shadow: var(--shadow); }
+
+  /* ===== 通用 section ===== */
+  section { padding: 96px 22px; }
+  .section-inner { max-width: 1024px; margin: 0 auto; }
+  .section-header { text-align: center; max-width: 700px; margin: 0 auto 56px; }
+  .section-header h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700; letter-spacing: -0.015em; line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .section-header p { font-size: 19px; color: var(--text-secondary); }
+
+  /* ===== 服务卡片 ===== */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 860px) { .cards { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 40px 32px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .card-icon {
+    width: 56px; height: 56px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .card-icon svg { width: 30px; height: 30px; }
+  .card h3 { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+  .card p { font-size: 15px; color: var(--text-secondary); margin-bottom: 16px; }
+  .card a { font-size: 15px; font-weight: 500; }
+  .card a::after { content: " ›"; }
+
+  .alt-bg { background: var(--bg-alt); }
+
+  /* ===== Today at Apple ===== */
+  .sessions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 860px) { .sessions { grid-template-columns: 1fr; } }
+  .session {
+    border-radius: var(--radius); overflow: hidden;
+    background: var(--card-bg); box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .session:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .session-thumb { height: 180px; }
+  .session-thumb svg { width: 100%; height: 100%; }
+  .session-body { padding: 24px; }
+  .session-tag {
+    font-size: 12px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--accent); margin-bottom: 6px;
+  }
+  .session h3 { font-size: 19px; font-weight: 600; margin-bottom: 6px; }
+  .session p { font-size: 14px; color: var(--text-secondary); }
+
+  /* ===== 门店 ===== */
+  .stores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 720px) { .stores { grid-template-columns: 1fr; } }
+  .store {
+    display: flex; gap: 20px; align-items: flex-start;
+    background: var(--card-bg); border-radius: var(--radius);
+    padding: 28px; box-shadow: var(--shadow);
+  }
+  .store-pin {
+    flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--accent); display: flex; align-items: center; justify-content: center;
+  }
+  .store-pin svg { width: 22px; height: 22px; fill: #fff; }
+  .store h3 { font-size: 19px; font-weight: 600; margin-bottom: 4px; }
+  .store p { font-size: 14px; color: var(--text-secondary); }
+  .store .hours { margin-top: 8px; font-size: 14px; }
+  .store .open { color: #34a853; font-weight: 500; }
+
+  /* ===== 预约条幅 ===== */
+  .banner {
+    background: linear-gradient(135deg, #1d1d1f 0%, #3a3a3c 100%);
+    color: #f5f5f7; text-align: center;
+    border-radius: var(--radius);
+    padding: 64px 32px;
+  }
+  .banner h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 700; margin-bottom: 12px; }
+  .banner p { font-size: 17px; color: #a1a1a6; margin-bottom: 28px; max-width: 560px; margin-left: auto; margin-right: auto; }
+
+  /* ===== FAQ ===== */
+  .faq-list { max-width: 720px; margin: 0 auto; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q {
+    width: 100%; background: none; border: none; text-align: left;
+    font-size: 17px; font-weight: 600; color: var(--text);
+    padding: 22px 40px 22px 0; cursor: pointer; position: relative;
+    font-family: inherit;
+  }
+  .faq-q::after {
+    content: "+"; position: absolute; right: 4px; top: 50%;
+    transform: translateY(-50%); font-size: 24px; font-weight: 300;
+    color: var(--text-secondary); transition: transform 0.3s;
+  }
+  .faq-item.open .faq-q::after { transform: translateY(-50%) rotate(45deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden; transition: max-height 0.35s ease;
+    font-size: 15px; color: var(--text-secondary);
+  }
+  .faq-a p { padding: 0 0 22px; }
+
+  /* ===== 页脚 ===== */
+  footer {
+    background: var(--bg-alt); border-top: 1px solid var(--border);
+    padding: 40px 22px; font-size: 12px; color: var(--text-secondary);
+  }
+  .footer-inner { max-width: 1024px; margin: 0 auto; }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 16px; list-style: none; }
+  .footer-links a { color: var(--text-secondary); }
+
+  /* ===== 入场动画 ===== */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" aria-label="Apple 首页">
+      <svg viewBox="0 0 17 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M13.9 10.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.7-3.9zM11.5 3.2c.7-.8 1.1-2 1-3.2-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.5 2.9-1.3z"/>
+      </svg>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">店内服务</a></li>
+      <li><a href="#today">Today at Apple</a></li>
+      <li><a href="#stores">查找门店</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <p class="hero-eyebrow">Apple Store</p>
+  <h1>不只是商店，<br>更是灵感之地。</h1>
+  <p>探索最新产品，参加免费课程，获取专家支持。一切精彩，尽在你身边的 Apple 零售店。</p>
+  <div class="hero-cta">
+    <a class="btn btn-primary" href="#stores">查找附近门店</a>
+    <a class="btn btn-secondary" href="#services">了解店内服务</a>
+  </div>
+  <div class="hero-visual reveal">
+    <!-- 店面插画 -->
+    <svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Apple 零售店店面插画">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a8d8f8"/><stop offset="1" stop-color="#e8f4fd"/>
+        </linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#dff0fb" stop-opacity="0.95"/><stop offset="1" stop-color="#b8dcf2" stop-opacity="0.9"/>
+        </linearGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#e9e4dc"/><stop offset="1" stop-color="#d8d2c8"/>
+        </linearGradient>
+      </defs>
+      <rect width="900" height="420" fill="url(#sky)"/>
+      <!-- 地面 -->
+      <rect y="340" width="900" height="80" fill="url(#floor)"/>
+      <!-- 建筑主体 -->
+      <rect x="90" y="80" width="720" height="260" fill="#f4f1ec"/>
+      <rect x="90" y="80" width="720" height="26" fill="#e2ddd4"/>
+      <!-- 玻璃幕墙 -->
+      <g>
+        <rect x="120" y="120" width="660" height="220" fill="url(#glass)"/>
+        <g stroke="#9fc6de" stroke-width="3">
+          <line x1="230" y1="120" x2="230" y2="340"/>
+          <line x1="340" y1="120" x2="340" y2="340"/>
+          <line x1="450" y1="120" x2="450" y2="340"/>
+          <line x1="560" y1="120" x2="560" y2="340"/>
+          <line x1="670" y1="120" x2="670" y2="340"/>
+        </g>
+        <!-- 玻璃反光 -->
+        <polygon points="150,120 260,120 180,340 120,340" fill="#ffffff" opacity="0.28"/>
+        <polygon points="500,120 560,120 460,340 420,340" fill="#ffffff" opacity="0.2"/>
+      </g>
+      <!-- 店内展示桌 -->
+      <g fill="#c9a97a">
+        <rect x="160" y="280" width="120" height="12" rx="3"/>
+        <rect x="170" y="292" width="8" height="48"/>
+        <rect x="262" y="292" width="8" height="48"/>
+        <rect x="380" y="280" width="120" height="12" rx="3"/>
+        <rect x="390" y="292" width="8" height="48"/>
+        <rect x="482" y="292" width="8" height="48"/>
+        <rect x="600" y="280" width="120" height="12" rx="3"/>
+        <rect x="610" y="292" width="8" height="48"/>
+        <rect x="702" y="292" width="8" height="48"/>
+      </g>
+      <!-- 桌上设备 -->
+      <g fill="#4a4a4c">
+        <rect x="185" y="266" width="26" height="16" rx="2"/>
+        <rect x="230" y="270" width="22" height="12" rx="2"/>
+        <rect x="405" y="266" width="26" height="16" rx="2"/>
+        <rect x="450" y="270" width="22" height="12" rx="2"/>
+        <rect x="625" y="266" width="26" height="16" rx="2"/>
+        <rect x="670" y="270" width="22" height="12" rx="2"/>
+      </g>
+      <!-- 发光 Apple 标志 -->
+      <g transform="translate(450 190)">
+        <circle r="52" fill="#ffffff" opacity="0.85"/>
+        <path transform="translate(-19 -24) scale(2.3)" fill="#1d1d1f"
+          d="M13.9 10.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3.1 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.6-1-2.7-3.9zM11.5 3.2c.7-.8 1.1-2 1-3.2-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.5 2.9-1.3z"/>
+      </g>
+      <!-- 行道树 -->
+      <g>
+        <rect x="52" y="290" width="10" height="60" fill="#8a6f52"/>
+        <circle cx="57" cy="268" r="36" fill="#7fb069"/>
+        <circle cx="40" cy="284" r="24" fill="#8fbe78"/>
+        <rect x="838" y="290" width="10" height="60" fill="#8a6f52"/>
+        <circle cx="843" cy="268" r="36" fill="#7fb069"/>
+        <circle cx="860" cy="284" r="24" fill="#8fbe78"/>
+      </g>
+      <!-- 行人 -->
+      <g>
+        <circle cx="310" cy="356" r="9" fill="#e8b88a"/>
+        <rect x="302" y="365" width="16" height="30" rx="7" fill="#3a6ea5"/>
+        <circle cx="590" cy="358" r="9" fill="#d29b6e"/>
+        <rect x="582" y="367" width="16" height="28" rx="7" fill="#c0504d"/>
+        <circle cx="620" cy="360" r="7" fill="#e8b88a"/>
+        <rect x="614" y="367" width="12" height="24" rx="6" fill="#5b8c5a"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<!-- 店内服务 -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <h2>店内服务，随时为你。</h2>
+      <p>无论是选购新品、动手体验，还是解决设备问题，我们都在这里。</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <div class="card-icon" style="background:#e8f2fd;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#0071e3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </div>
+        <h3>选购与购物协助</h3>
+        <p>专家为你一对一介绍产品，帮你找到最适合的 iPhone、Mac、iPad 或 Apple Watch，并协助完成个性化配置。</p>
+        <a href="#stores">预约购物协助</a>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon" style="background:#fdeee8;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e3620b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <h3>Genius Bar 天才吧</h3>
+        <p>硬件维修、系统诊断、数据迁移——由 Apple 认证技术专家面对面为你解决各种设备问题。</p>
+        <a href="#stores">预约技术支持</a>
+      </div>
+      <div class="card reveal">
+        <div class="card-icon" style="background:#e9f7ec;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#34a853" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2 3h3l2.6 12.5a2 2 0 0 0 2 1.5h8.9a2 2 0 0 0 2-1.6L22 7H6"/>
+          </svg>
+        </div>
+        <h3>在线下单，店内取货</h3>
+        <p>网上选好心仪的产品，最快当天即可到店自提。到店后还可享受免费的开机设置服务。</p>
+        <a href="#stores">了解取货流程</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Today at Apple -->
+<section id="today" class="alt-bg">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <h2>Today at Apple</h2>
+      <p>每天都有免费课程，从摄影、音乐到编程，激发你的创造力。</p>
+    </div>
+    <div class="sessions">
+      <div class="session reveal">
+        <div class="session-thumb">
+          <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="360" height="180" fill="#1a1a2e"/>
+            <circle cx="120" cy="90" r="46" fill="none" stroke="#f0a500" stroke-width="8"/>
+            <circle cx="120" cy="90" r="22" fill="#f0a500" opacity="0.85"/>
+            <rect x="196" y="52" width="120" height="76" rx="8" fill="none" stroke="#e8e8e8" stroke-width="5"/>
+            <circle cx="256" cy="90" r="20" fill="none" stroke="#e8e8e8" stroke-width="5"/>
+            <circle cx="304" cy="66" r="5" fill="#e8e8e8"/>
+          </svg>
+        </div>
+        <div class="session-body">
+          <p class="session-tag">技巧课程</p>
+          <h3>用 iPhone 拍出大片感</h3>
+          <p>学习构图、光线与人像模式的进阶技巧，让日常照片焕然一新。每天 14:00。</p>
+        </div>
+      </div>
+      <div class="session reveal">
+        <div class="session-thumb">
+          <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="360" height="180" fill="#16324f"/>
+            <g stroke="#6fc2ff" stroke-width="6" stroke-linecap="round">
+              <line x1="70" y1="130" x2="70" y2="70"/><line x1="100" y1="130" x2="100" y2="46"/>
+              <line x1="130" y1="130" x2="130" y2="88"/><line x1="160" y1="130" x2="160" y2="58"/>
+            </g>
+            <path d="M210 60 q30 -26 60 0 t60 0" fill="none" stroke="#ffd166" stroke-width="6" stroke-linecap="round"/>
+            <path d="M210 100 q30 -26 60 0 t60 0" fill="none" stroke="#ef476f" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="session-body">
+          <p class="session-tag">音乐实验室</p>
+          <h3>用 GarageBand 创作节拍</h3>
+          <p>零基础也能上手，现场用 iPad 完成属于你的第一首曲子。每周六 10:30。</p>
+        </div>
+      </div>
+      <div class="session reveal">
+        <div class="session-thumb">
+          <svg viewBox="0 0 360 180" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="360" height="180" fill="#0f2f23"/>
+            <g font-family="SF Mono, Menlo, monospace" font-size="22" fill="#7ee0a3">
+              <text x="46" y="70">&lt;/&gt;</text>
+              <text x="120" y="112">{ code }</text>
+            </g>
+            <rect x="250" y="48" width="70" height="84" rx="10" fill="none" stroke="#7ee0a3" stroke-width="5"/>
+            <circle cx="285" cy="118" r="5" fill="#7ee0a3"/>
+          </svg>
+        </div>
+        <div class="session-body">
+          <p class="session-tag">编程一小时</p>
+          <h3>Swift Playgrounds 入门</h3>
+          <p>通过趣味闯关学习 Swift 编程基础，适合全家一起参加。每周日 15:00。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 门店 -->
+<section id="stores">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <h2>查找你身边的 Apple Store。</h2>
+      <p>全国多家零售店，期待你的到来。</p>
+    </div>
+    <div class="stores">
+      <div class="store reveal">
+        <div class="store-pin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        </div>
+        <div>
+          <h3>Apple 三里屯</h3>
+          <p>北京市朝阳区三里屯路 19 号院</p>
+          <p class="hours"><span class="open">营业中</span> · 10:00 – 22:00</p>
+        </div>
+      </div>
+      <div class="store reveal">
+        <div class="store-pin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        </div>
+        <div>
+          <h3>Apple 静安</h3>
+          <p>上海市静安区南京西路 1699 号</p>
+          <p class="hours"><span class="open">营业中</span> · 10:00 – 22:00</p>
+        </div>
+      </div>
+      <div class="store reveal">
+        <div class="store-pin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        </div>
+        <div>
+          <h3>Apple 天环广场</h3>
+          <p>广州市天河区天河路 218 号</p>
+          <p class="hours"><span class="open">营业中</span> · 10:00 – 22:00</p>
+        </div>
+      </div>
+      <div class="store reveal">
+        <div class="store-pin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+        </div>
+        <div>
+          <h3>Apple 万象城</h3>
+          <p>深圳市罗湖区宝安南路 1881 号</p>
+          <p class="hours"><span class="open">营业中</span> · 10:00 – 22:00</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 预约条幅 -->
+<section class="alt-bg" style="padding-top:0;">
+  <div class="section-inner">
+    <div class="banner reveal">
+      <h2>准备好了吗？来店里看看。</h2>
+      <p>预约到店时间，专家恭候你的光临。也欢迎随时进店逛逛，无需预约。</p>
+      <a class="btn btn-primary" href="#stores">立即预约</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <h2>常见问题</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">到店购物需要预约吗？</button>
+        <div class="faq-a"><p>不需要。你可以随时进店选购和体验产品。如果希望获得一对一的购物协助或 Genius Bar 技术支持，建议提前在线预约，以减少等待时间。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">Today at Apple 课程收费吗？</button>
+        <div class="faq-a"><p>所有 Today at Apple 课程均免费开放。部分热门课程名额有限，建议提前在线报名。课程所需的设备由门店提供，你也可以携带自己的设备参加。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">网上下单后多久可以到店取货？</button>
+        <div class="faq-a"><p>大部分现货商品在下单后约 1 小时即可到店自提。取货时请携带订单号和有效身份证件，我们的专家还会免费帮你完成设备的开机设置。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">旧设备可以以旧换新吗？</button>
+        <div class="faq-a"><p>可以。通过 Apple Trade In 换购计划，你可以将符合条件的旧设备折抵购买新品，不符合折抵条件的设备我们也可以免费帮你环保回收。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer>
+  <div class="footer-inner">
+    <ul class="footer-links">
+      <li><a href="#services">店内服务</a></li>
+      <li><a href="#today">Today at Apple</a></li>
+      <li><a href="#stores">查找门店</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ul>
+    <p>本页面为设计演示，与 Apple Inc. 无关联。Apple 标志与产品名称仅作示意用途。</p>
+    <p>Copyright © 2026 演示页面。保留所有权利。</p>
+  </div>
+</footer>
+
+<script>
+  // 滚动入场动画
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // FAQ 手风琴
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.parentElement;
+      const answer = item.querySelector('.faq-a');
+      const isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+      answer.style.maxHeight = isOpen ? answer.scrollHeight + 'px' : '0';
+    });
+  });
+</script>
+</body>
+</html>
