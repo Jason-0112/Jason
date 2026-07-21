@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>西安 · 十三朝古都 — 探索千年长安</title>
+<meta name="description" content="西安，古称长安，中国四大古都之一，丝绸之路起点。探索兵马俑、大雁塔、城墙、美食与千年历史。">
+<style>
+  :root {
+    --bg: #fdfbf7;
+    --bg-alt: #f4ede1;
+    --text: #2a2118;
+    --text-secondary: #6b5d4a;
+    --accent: #a6301f;        /* 城墙朱红 */
+    --accent-soft: #c85a3f;
+    --gold: #b8893a;          /* 大唐金 */
+    --card-bg: #ffffff;
+    --border: #e3d7c4;
+    --nav-bg: rgba(253, 251, 247, 0.85);
+    --shadow: 0 6px 28px rgba(90, 60, 30, 0.10);
+    --shadow-hover: 0 12px 44px rgba(90, 60, 30, 0.18);
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1510;
+      --bg-alt: #241d15;
+      --text: #f2e9db;
+      --text-secondary: #b8a88a;
+      --card-bg: #241d15;
+      --border: #3a2f22;
+      --nav-bg: rgba(26, 21, 16, 0.85);
+      --shadow: 0 6px 28px rgba(0, 0, 0, 0.5);
+      --shadow-hover: 0 12px 44px rgba(0, 0, 0, 0.7);
+      --accent: #d4614a;
+      --gold: #d3a24f;
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont,
+      "Helvetica Neue", "Songti SC", serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* ===== 导航 ===== */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--nav-bg);
+    backdrop-filter: saturate(180%) blur(18px);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+  }
+  .brand { font-size: 20px; font-weight: 700; letter-spacing: 2px; color: var(--accent); }
+  .brand span { color: var(--gold); }
+  .nav-links { display: flex; gap: 26px; flex-wrap: wrap; }
+  .nav-links a {
+    font-size: 15px; color: var(--text-secondary);
+    transition: color .2s; position: relative;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* ===== Hero ===== */
+  header.hero {
+    position: relative;
+    min-height: 78vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 80px 24px;
+    background:
+      linear-gradient(rgba(30,18,10,0.55), rgba(30,18,10,0.65)),
+      radial-gradient(ellipse at 50% 30%, #7a3b28 0%, #4a2417 55%, #2a140c 100%);
+    color: #fdf5e8;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 38px, rgba(255,255,255,0.03) 38px, rgba(255,255,255,0.03) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 38px, rgba(255,255,255,0.03) 38px, rgba(255,255,255,0.03) 40px);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 820px; }
+  .hero .kicker {
+    letter-spacing: 8px; font-size: 14px; color: var(--gold);
+    margin-bottom: 18px; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 11vw, 104px);
+    font-weight: 800; letter-spacing: 8px; line-height: 1.05;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  .hero .sub { font-size: clamp(16px, 2.4vw, 22px); margin-top: 20px; color: #f0e2cd; }
+  .hero .old-name { margin-top: 8px; font-size: 15px; letter-spacing: 4px; color: var(--gold); }
+  .hero-stats {
+    position: relative; z-index: 2;
+    display: flex; gap: 40px; margin-top: 48px; flex-wrap: wrap; justify-content: center;
+  }
+  .hero-stats .stat b { display: block; font-size: 30px; color: #fff; }
+  .hero-stats .stat span { font-size: 13px; color: #e0cfb4; letter-spacing: 1px; }
+
+  /* ===== 通用区块 ===== */
+  section { padding: 80px 24px; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  .section-head { text-align: center; margin-bottom: 54px; }
+  .section-head .tag {
+    display: inline-block; font-size: 13px; letter-spacing: 3px;
+    color: var(--accent); border: 1px solid var(--accent);
+    padding: 4px 14px; border-radius: 20px; margin-bottom: 16px;
+  }
+  .section-head h2 { font-size: clamp(28px, 5vw, 40px); font-weight: 700; letter-spacing: 2px; }
+  .section-head p { color: var(--text-secondary); margin-top: 12px; font-size: 17px; }
+  .alt { background: var(--bg-alt); }
+
+  .lead { max-width: 760px; margin: 0 auto; font-size: 18px; color: var(--text-secondary); text-align: center; }
+  .lead strong { color: var(--accent); font-weight: 700; }
+
+  /* ===== 卡片网格 ===== */
+  .grid { display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 30px;
+    box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+  .card .emoji { font-size: 40px; margin-bottom: 14px; }
+  .card h3 { font-size: 21px; margin-bottom: 6px; letter-spacing: 1px; }
+  .card .pin { font-size: 13px; color: var(--gold); margin-bottom: 12px; }
+  .card p { color: var(--text-secondary); font-size: 15px; }
+
+  /* ===== 历史时间线 ===== */
+  .timeline { max-width: 780px; margin: 0 auto; position: relative; }
+  .timeline::before {
+    content: ""; position: absolute; left: 22px; top: 6px; bottom: 6px;
+    width: 2px; background: linear-gradient(var(--gold), var(--accent));
+  }
+  .tl-item { position: relative; padding: 0 0 34px 60px; }
+  .tl-item::before {
+    content: ""; position: absolute; left: 15px; top: 6px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--accent); border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .tl-item .era { font-size: 14px; color: var(--gold); letter-spacing: 2px; font-weight: 700; }
+  .tl-item h4 { font-size: 19px; margin: 4px 0 6px; }
+  .tl-item p { color: var(--text-secondary); font-size: 15px; }
+
+  /* ===== 美食标签 ===== */
+  .food-list { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; max-width: 900px; margin: 0 auto; }
+  .food-tag {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 40px; padding: 12px 22px; font-size: 16px;
+    box-shadow: var(--shadow); transition: .2s;
+  }
+  .food-tag:hover { background: var(--accent); color: #fff; border-color: var(--accent); transform: scale(1.05); }
+  .food-tag .em { margin-right: 8px; }
+
+  /* ===== 实用信息 ===== */
+  .info-grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .info-box { border-left: 4px solid var(--accent); padding: 6px 0 6px 20px; }
+  .info-box h4 { font-size: 17px; margin-bottom: 6px; }
+  .info-box p { color: var(--text-secondary); font-size: 15px; }
+
+  /* ===== 引用 ===== */
+  .quote { text-align: center; max-width: 760px; margin: 0 auto; }
+  .quote blockquote { font-size: clamp(22px, 4vw, 32px); font-weight: 600; line-height: 1.6; letter-spacing: 1px; }
+  .quote cite { display: block; margin-top: 18px; font-size: 15px; color: var(--gold); font-style: normal; }
+
+  /* ===== 页脚 ===== */
+  footer {
+    background: #2a140c; color: #d9c6ab;
+    text-align: center; padding: 50px 24px;
+  }
+  footer .brand { color: #f0c877; }
+  footer p { font-size: 14px; margin-top: 10px; color: #b89b78; }
+
+  .fade { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .fade.in { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">西<span>安</span></div>
+    <div class="nav-links">
+      <a href="#intro">城市概览</a>
+      <a href="#history">历史沿革</a>
+      <a href="#attractions">名胜古迹</a>
+      <a href="#food">美食</a>
+      <a href="#culture">文化</a>
+      <a href="#travel">旅行贴士</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="kicker">CHINA · 陕西</div>
+    <h1>西 安</h1>
+    <p class="sub">十三朝古都 · 丝绸之路起点 · 世界四大古都之一</p>
+    <p class="old-name">古 称 长 安 · 昔 曰 镐 京</p>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><b>3100+</b><span>建城历史(年)</span></div>
+    <div class="stat"><b>13</b><span>建都朝代</span></div>
+    <div class="stat"><b>1300万</b><span>常住人口</span></div>
+    <div class="stat"><b>3处</b><span>世界文化遗产</span></div>
+  </div>
+</header>
+
+<!-- 城市概览 -->
+<section id="intro">
+  <div class="wrap">
+    <div class="section-head fade">
+      <span class="tag">城市概览</span>
+      <h2>一座与中华文明同龄的城市</h2>
+    </div>
+    <p class="lead fade">
+      西安，陕西省省会，地处关中平原中部、渭河之滨，是中国 <strong>历史最悠久的古都之一</strong>。
+      自西周建都镐京起，先后有周、秦、汉、隋、唐等 <strong>十三个王朝</strong> 在此建都，
+      建都史长达一千余年。作为古代 <strong>丝绸之路的起点</strong>，西安曾是当时世界上规模最大、
+      最繁华的国际大都会。今天的西安，既是承载厚重历史的文化名城，也是中国西北地区重要的
+      科技、教育、工业与交通枢纽。
+    </p>
+    <div class="grid" style="margin-top:54px">
+      <div class="card fade">
+        <div class="emoji">📍</div>
+        <h3>地理位置</h3>
+        <div class="pin">关中平原 · 渭河流域</div>
+        <p>南依秦岭，北临渭河，地势平坦、土地肥沃，自古便是「八水绕长安」的富饶之地。</p>
+      </div>
+      <div class="card fade">
+        <div class="emoji">🌡️</div>
+        <h3>气候特征</h3>
+        <div class="pin">温带半湿润季风气候</div>
+        <p>四季分明，春秋短暂宜人，夏热冬冷。春末秋初是游览的最佳季节。</p>
+      </div>
+      <div class="card fade">
+        <div class="emoji">🏙️</div>
+        <h3>今日西安</h3>
+        <div class="pin">国家中心城市</div>
+        <p>拥有众多高校与科研院所，是航空航天、电子信息产业重镇，也是「一带一路」重要节点。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 历史沿革 -->
+<section id="history" class="alt">
+  <div class="wrap">
+    <div class="section-head fade">
+      <span class="tag">历史沿革</span>
+      <h2>三千年长安一脉</h2>
+      <p>从镐京到长安，从帝都到今日——一部微缩的中华文明史</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item fade">
+        <div class="era">约公元前 1046 年 · 西周</div>
+        <h4>镐京立国</h4>
+        <p>周武王建都镐京，是西安地区建都之始，奠定了这片土地作为政治中心的地位。</p>
+      </div>
+      <div class="tl-item fade">
+        <div class="era">公元前 221 年 · 秦</div>
+        <h4>秦并天下，都咸阳</h4>
+        <p>秦始皇统一六国，定都咸阳(今西安附近)，兴建阿房宫与骊山陵墓，留下震撼世界的兵马俑。</p>
+      </div>
+      <div class="tl-item fade">
+        <div class="era">公元前 202 年 · 西汉</div>
+        <h4>长安城兴</h4>
+        <p>汉高祖刘邦定都长安，「长安」之名自此响彻天下，张骞由此出使西域，开辟丝绸之路。</p>
+      </div>
+      <div class="tl-item fade">
+        <div class="era">618 — 907 年 · 唐</div>
+        <h4>盛唐气象</h4>
+        <p>唐长安城人口逾百万，是当时世界第一大都市。万国来朝、诗歌鼎盛，缔造了中华文明的黄金时代。</p>
+      </div>
+      <div class="tl-item fade">
+        <div class="era">1369 年 · 明</div>
+        <h4>营建西安府</h4>
+        <p>明代改称「西安」，修筑今日尚存的宏伟城墙，奠定了古城的基本格局。</p>
+      </div>
+      <div class="tl-item fade">
+        <div class="era">今日 · 现代</div>
+        <h4>古今交融</h4>
+        <p>作为陕西省会与国家中心城市，西安在保护千年古迹的同时，迈向现代化国际都市。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 名胜古迹 -->
+<section id="attractions">
+  <div class="wrap">
+    <div class="section-head fade">
+      <span class="tag">名胜古迹</span>
+      <h2>触摸历史的温度</h2>
+      <p>每一处遗迹，都是一段凝固的时光</p>
+    </div>
+    <div class="grid">
+      <div class="card fade">
+        <div class="emoji">🗿</div>
+        <h3>秦始皇兵马俑</h3>
+        <div class="pin">世界第八大奇迹 · 世界文化遗产</div>
+        <p>八千余尊陶俑陶马排列成阵，形态各异、栩栩如生，被誉为「世界第八大奇迹」，是西安必访之地。</p>
+      </div>
+      <div class="card fade">
+        <div class="emoji">🏯</div>
+        <h3>西安城墙</h3>
+        <div class="pin">明代 · 中国现存最完整古城墙</div>
+        <p>全长约 13.7 公里，气势恢宏。可登城骑行环绕古城一周，俯瞰古今交织的城市风貌。</p>
+      </div>
+      <div class="card fade">
+        <div class="emoji">🛕</div>
+        <h3>大雁塔</h3>
+        <div class="pin">唐 · 玄奘译经之地</div>
+        <p>为保存玄奘由印度取回的佛经而建，是古都的地标。夜幕下的大唐不夜城与音乐喷泉璀璨迷人。</p>
+      </div>
+      <div class="card fade">
+        <div class="emoji">🔔</div>
+        <h3>钟楼与鼓楼</h3>
+        <div class="pin">明 · 古城中心</div>
+        <p>屹立于城市中轴线的核心，晨钟暮鼓、飞檐斗拱，是西安最经典的城市名片。</p>
+      </div>
+      <div class="card fade">
+        <div class="emoji">🕌</div>
+        <h3>回民街 · 化觉巷清真大寺</h3>
+        <div class="pin">回坊文化街区</div>
+        <p>青石板巷弄间烟火升腾，既有千年古寺，也有令人垂涎的西北美食，是感受市井生活的绝佳去处。</p>
+      </div>
+      <div class="card fade">
+        <div class="emoji">⛰️</div>
+        <h3>华清宫 · 骊山</h3>
+        <div class="pin">唐 · 温泉行宫</div>
+        <p>唐玄宗与杨贵妃的爱情故事在此上演，实景演出《长恨歌》再现盛唐传奇。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 美食 -->
+<section id="food" class="alt">
+  <div class="wrap">
+    <div class="section-head fade">
+      <span class="tag">舌尖长安</span>
+      <h2>碳水天堂 · 西北风味</h2>
+      <p>来西安，一定要空着肚子</p>
+    </div>
+    <div class="food-list">
+      <div class="food-tag fade"><span class="em">🍜</span>肉夹馍</div>
+      <div class="food-tag fade"><span class="em">🥣</span>羊肉泡馍</div>
+      <div class="food-tag fade"><span class="em">🍲</span>葫芦头泡馍</div>
+      <div class="food-tag fade"><span class="em">🍝</span>biángbiáng面</div>
+      <div class="food-tag fade"><span class="em">🌶️</span>油泼辣子面</div>
+      <div class="food-tag fade"><span class="em">🥟</span>贾三灌汤包</div>
+      <div class="food-tag fade"><span class="em">🍢</span>凉皮</div>
+      <div class="food-tag fade"><span class="em">🍧</span>冰峰汽水</div>
+      <div class="food-tag fade"><span class="em">🍖</span>孜然炒馍</div>
+      <div class="food-tag fade"><span class="em">🥧</span>黄桂柿子饼</div>
+      <div class="food-tag fade"><span class="em">🍡</span>甑糕</div>
+      <div class="food-tag fade"><span class="em">🧆</span>水盆羊肉</div>
+    </div>
+    <p class="lead fade" style="margin-top:40px">
+      西安人常说的「三秦套餐」——<strong>肉夹馍 + 凉皮 + 冰峰</strong>，
+      是每一位到访者不可错过的经典组合。
+    </p>
+  </div>
+</section>
+
+<!-- 文化 -->
+<section id="culture">
+  <div class="wrap">
+    <div class="section-head fade">
+      <span class="tag">文化底蕴</span>
+      <h2>诗与远方，皆自长安</h2>
+    </div>
+    <div class="grid">
+      <div class="card fade">
+        <div class="emoji">📜</div>
+        <h3>唐诗故里</h3>
+        <p>李白、杜甫、白居易皆曾长居长安。「长安一片月，万户捣衣声」，无数千古名句在此诞生。</p>
+      </div>
+      <div class="card fade">
+        <div class="emoji">🎭</div>
+        <h3>秦腔</h3>
+        <p>发源于关中的古老剧种，高亢激越、粗犷豪放，被誉为中国戏曲的「活化石」。</p>
+      </div>
+      <div class="card fade">
+        <div class="emoji">✍️</div>
+        <h3>碑林书法</h3>
+        <p>西安碑林博物馆收藏历代碑石墓志数千方，是中国书法艺术的宝库。</p>
+      </div>
+      <div class="card fade">
+        <div class="emoji">🐉</div>
+        <h3>丝路精神</h3>
+        <p>作为丝绸之路的东方起点，西安自古便是东西方文明交流融汇的枢纽，兼容并蓄。</p>
+      </div>
+    </div>
+    <div class="quote fade" style="margin-top:60px">
+      <blockquote>「长安回望绣成堆，山顶千门次第开。」</blockquote>
+      <cite>—— 杜牧《过华清宫》</cite>
+    </div>
+  </div>
+</section>
+
+<!-- 旅行贴士 -->
+<section id="travel" class="alt">
+  <div class="wrap">
+    <div class="section-head fade">
+      <span class="tag">旅行贴士</span>
+      <h2>启程前的实用指南</h2>
+    </div>
+    <div class="info-grid">
+      <div class="info-box fade">
+        <h4>🕑 最佳季节</h4>
+        <p>3—5月与 9—11月，气候温和、景色宜人，避开夏季酷暑与冬季严寒。</p>
+      </div>
+      <div class="info-box fade">
+        <h4>✈️ 交通抵达</h4>
+        <p>西安咸阳国际机场通达全球；高铁北客站四通八达，市内地铁网络便捷。</p>
+      </div>
+      <div class="info-box fade">
+        <h4>🎫 经典路线</h4>
+        <p>兵马俑+华清宫(一日) → 城墙+钟鼓楼+回民街 → 大雁塔+陕西历史博物馆。</p>
+      </div>
+      <div class="info-box fade">
+        <h4>🏛️ 必看博物馆</h4>
+        <p>陕西历史博物馆号称「古都明珠」，藏品堪比国宝，建议提前预约门票。</p>
+      </div>
+      <div class="info-box fade">
+        <h4>🌙 夜游推荐</h4>
+        <p>大唐不夜城、大雁塔音乐喷泉、永兴坊，灯火璀璨中重现盛唐风华。</p>
+      </div>
+      <div class="info-box fade">
+        <h4>💡 温馨提示</h4>
+        <p>热门景点建议提前网上购票；穿舒适步行鞋；品尝美食注意辣度适应。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">西 安 · 长 安</div>
+  <p>一座你来了就不想走的城市</p>
+  <p style="margin-top:18px;opacity:.7">本页面为西安城市文化介绍，仅供学习与展示之用。</p>
+</footer>
+
+<script>
+  // 滚动淡入动画
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('in'), (i % 6) * 60);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
