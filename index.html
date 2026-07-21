@@ -67,7 +67,30 @@
     transition: opacity 0.2s;
   }
   .nav-links a:hover { opacity: 1; text-decoration: none; }
-  @media (max-width: 720px) { .nav-links { display: none; } }
+  .nav-toggle {
+    display: none; background: none; border: none; cursor: pointer;
+    padding: 8px; margin-right: -8px;
+  }
+  .nav-toggle svg { width: 20px; height: 20px; stroke: var(--text); }
+  .nav-menu {
+    display: none;
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+  .nav-menu ul { list-style: none; padding: 8px 22px 16px; }
+  .nav-menu a {
+    display: block; padding: 12px 0; font-size: 15px;
+    color: var(--text); border-bottom: 1px solid var(--border);
+  }
+  .nav-menu li:last-child a { border-bottom: none; }
+  .nav-menu a:hover { text-decoration: none; opacity: 0.7; }
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .nav.menu-open .nav-menu { display: block; }
+  }
 
   /* ===== Hero ===== */
   .hero {
@@ -141,6 +164,25 @@
   .card a::after { content: " ›"; }
 
   .alt-bg { background: var(--bg-alt); }
+
+  /* ===== 产品展示 ===== */
+  .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 960px) { .products { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .products { grid-template-columns: 1fr; } }
+  .product {
+    background: var(--card-bg); border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden; text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex; flex-direction: column;
+  }
+  .product:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .product-thumb { padding: 28px 24px 0; }
+  .product-thumb svg { width: 100%; height: 120px; }
+  .product-body { padding: 20px 24px 28px; display: flex; flex-direction: column; flex: 1; }
+  .product h3 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .product .tagline { font-size: 14px; color: var(--text-secondary); margin-bottom: 10px; flex: 1; }
+  .product .price { font-size: 14px; margin-bottom: 14px; }
+  .product-links { display: flex; gap: 18px; justify-content: center; font-size: 15px; font-weight: 500; }
 
   /* ===== Today at Apple ===== */
   .sessions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -239,6 +281,21 @@
       </svg>
     </a>
     <ul class="nav-links">
+      <li><a href="#products">选购产品</a></li>
+      <li><a href="#services">店内服务</a></li>
+      <li><a href="#today">Today at Apple</a></li>
+      <li><a href="#stores">查找门店</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ul>
+    <button class="nav-toggle" aria-label="打开菜单" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/>
+      </svg>
+    </button>
+  </div>
+  <div class="nav-menu">
+    <ul>
+      <li><a href="#products">选购产品</a></li>
       <li><a href="#services">店内服务</a></li>
       <li><a href="#today">Today at Apple</a></li>
       <li><a href="#stores">查找门店</a></li>
@@ -339,8 +396,107 @@
   </div>
 </header>
 
+<!-- 产品展示 -->
+<section id="products">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <h2>到店体验，亲手感受。</h2>
+      <p>全线产品任你上手把玩,专家随时为你答疑。</p>
+    </div>
+    <div class="products">
+      <div class="product reveal">
+        <div class="product-thumb">
+          <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="iPhone 插画">
+            <defs>
+              <linearGradient id="p-iphone" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#5ac8fa"/><stop offset="1" stop-color="#0071e3"/>
+              </linearGradient>
+            </defs>
+            <rect x="72" y="6" width="56" height="108" rx="12" fill="url(#p-iphone)"/>
+            <rect x="76" y="10" width="48" height="100" rx="9" fill="#0b1e33"/>
+            <rect x="88" y="14" width="24" height="7" rx="3.5" fill="#000"/>
+            <circle cx="90" cy="60" r="14" fill="#5ac8fa" opacity="0.85"/>
+            <circle cx="110" cy="76" r="10" fill="#ffd166" opacity="0.85"/>
+          </svg>
+        </div>
+        <div class="product-body">
+          <h3>iPhone</h3>
+          <p class="tagline">强得很。轻松驾驭一切的超强性能。</p>
+          <p class="price">RMB 5,999 起</p>
+          <div class="product-links"><a href="#stores">到店体验</a></div>
+        </div>
+      </div>
+      <div class="product reveal">
+        <div class="product-thumb">
+          <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MacBook 插画">
+            <defs>
+              <linearGradient id="p-mac" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e8e8ed"/><stop offset="1" stop-color="#b8b8c2"/>
+              </linearGradient>
+            </defs>
+            <rect x="40" y="18" width="120" height="76" rx="6" fill="url(#p-mac)"/>
+            <rect x="46" y="24" width="108" height="64" rx="3" fill="#101828"/>
+            <path d="M60 76 q20 -34 44 -14 t36 -20" fill="none" stroke="#5ac8fa" stroke-width="4" stroke-linecap="round"/>
+            <rect x="28" y="94" width="144" height="8" rx="4" fill="#d0d0d8"/>
+          </svg>
+        </div>
+        <div class="product-body">
+          <h3>Mac</h3>
+          <p class="tagline">迅疾如飞。M 系列芯片,能力超凡。</p>
+          <p class="price">RMB 7,999 起</p>
+          <div class="product-links"><a href="#stores">到店体验</a></div>
+        </div>
+      </div>
+      <div class="product reveal">
+        <div class="product-thumb">
+          <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="iPad 插画">
+            <defs>
+              <linearGradient id="p-ipad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff9f0a"/><stop offset="1" stop-color="#ff375f"/>
+              </linearGradient>
+            </defs>
+            <rect x="52" y="12" width="82" height="102" rx="9" fill="url(#p-ipad)" transform="rotate(-4 93 63)"/>
+            <rect x="58" y="18" width="70" height="90" rx="5" fill="#fff7ee" transform="rotate(-4 93 63)"/>
+            <path d="M74 84 q14 -26 30 -10 t26 -16" fill="none" stroke="#ff9f0a" stroke-width="4" stroke-linecap="round" transform="rotate(-4 93 63)"/>
+            <rect x="146" y="30" width="5" height="62" rx="2.5" fill="#c9c9d1" transform="rotate(14 148 61)"/>
+          </svg>
+        </div>
+        <div class="product-body">
+          <h3>iPad</h3>
+          <p class="tagline">你的下一台电脑,何必是电脑。</p>
+          <p class="price">RMB 2,999 起</p>
+          <div class="product-links"><a href="#stores">到店体验</a></div>
+        </div>
+      </div>
+      <div class="product reveal">
+        <div class="product-thumb">
+          <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Apple Watch 插画">
+            <defs>
+              <linearGradient id="p-watch" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ff375f"/><stop offset="1" stop-color="#bf5af2"/>
+              </linearGradient>
+            </defs>
+            <rect x="86" y="0" width="28" height="34" rx="8" fill="url(#p-watch)"/>
+            <rect x="86" y="86" width="28" height="34" rx="8" fill="url(#p-watch)"/>
+            <rect x="76" y="26" width="48" height="68" rx="16" fill="#2c2c2e"/>
+            <rect x="82" y="32" width="36" height="56" rx="11" fill="#000"/>
+            <circle cx="100" cy="60" r="14" fill="none" stroke="#ff375f" stroke-width="4"/>
+            <circle cx="100" cy="60" r="8" fill="none" stroke="#30d158" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="product-body">
+          <h3>Apple Watch</h3>
+          <p class="tagline">健康小帮手,腕上大能量。</p>
+          <p class="price">RMB 2,199 起</p>
+          <div class="product-links"><a href="#stores">到店体验</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 店内服务 -->
-<section id="services">
+<section id="services" class="alt-bg">
   <div class="section-inner">
     <div class="section-header reveal">
       <h2>店内服务，随时为你。</h2>
@@ -382,7 +538,7 @@
 </section>
 
 <!-- Today at Apple -->
-<section id="today" class="alt-bg">
+<section id="today">
   <div class="section-inner">
     <div class="section-header reveal">
       <h2>Today at Apple</h2>
@@ -447,7 +603,7 @@
 </section>
 
 <!-- 门店 -->
-<section id="stores">
+<section id="stores" class="alt-bg">
   <div class="section-inner">
     <div class="section-header reveal">
       <h2>查找你身边的 Apple Store。</h2>
@@ -561,6 +717,22 @@
     }
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // 移动端菜单
+  const nav = document.querySelector('.nav');
+  const navToggle = document.querySelector('.nav-toggle');
+  navToggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('menu-open');
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  });
+  document.querySelectorAll('.nav-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('menu-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', '打开菜单');
+    });
+  });
 
   // FAQ 手风琴
   document.querySelectorAll('.faq-q').forEach(btn => {
