@@ -210,6 +210,96 @@
   }
   .faq-a p { padding: 0 0 22px; }
 
+  /* ===== 选购产品 ===== */
+  .shop-tabs { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+  .shop-tab {
+    padding: 8px 20px; border-radius: 980px;
+    border: 1px solid var(--border); background: var(--card-bg);
+    color: var(--text); font-size: 14px; cursor: pointer;
+    font-family: inherit; transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .shop-tab:hover { border-color: var(--accent); color: var(--accent); }
+  .shop-tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  @media (max-width: 1000px) { .products { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .products { grid-template-columns: 1fr; } }
+  .product {
+    background: var(--card-bg); border-radius: var(--radius);
+    padding: 28px 24px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .product:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .product-icon { height: 72px; display: flex; align-items: center; justify-content: center; margin-bottom: 18px; color: var(--text); }
+  .product-icon svg { height: 60px; width: auto; }
+  .product h3 { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+  .product-desc { font-size: 13px; color: var(--text-secondary); flex: 1; margin-bottom: 14px; }
+  .product .price { font-size: 17px; font-weight: 600; margin-bottom: 14px; }
+  .add-btn {
+    width: 100%; padding: 9px 0; border-radius: 980px; border: none;
+    background: var(--accent); color: #fff; font-size: 14px; font-weight: 500;
+    cursor: pointer; font-family: inherit; transition: background 0.2s;
+  }
+  .add-btn:hover { background: var(--accent-hover); }
+
+  /* ===== 购物袋 ===== */
+  .cart-btn {
+    position: relative; background: none; border: none; cursor: pointer;
+    padding: 4px; display: flex; align-items: center; color: var(--text);
+  }
+  .cart-btn svg { width: 18px; height: 18px; }
+  .cart-count {
+    position: absolute; top: -4px; right: -7px;
+    min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px;
+    background: var(--accent); color: #fff; font-size: 10px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .cart-count[hidden] { display: none; }
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4);
+    z-index: 150; opacity: 0; transition: opacity 0.3s;
+  }
+  .cart-overlay.show { opacity: 1; }
+  .cart-drawer {
+    position: fixed; top: 0; right: 0; height: 100%;
+    width: min(380px, 92vw); background: var(--card-bg); z-index: 200;
+    display: flex; flex-direction: column;
+    transform: translateX(105%); transition: transform 0.35s ease;
+    box-shadow: -8px 0 40px rgba(0, 0, 0, 0.18);
+  }
+  .cart-drawer.open { transform: none; }
+  .cart-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 24px; border-bottom: 1px solid var(--border);
+  }
+  .cart-head h3 { font-size: 19px; }
+  .cart-close {
+    background: none; border: none; font-size: 26px; line-height: 1;
+    cursor: pointer; color: var(--text-secondary); padding: 4px;
+  }
+  .cart-items { flex: 1; overflow-y: auto; padding: 8px 24px; }
+  .cart-empty { text-align: center; color: var(--text-secondary); font-size: 14px; padding: 48px 0; }
+  .cart-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-info h4 { font-size: 14px; font-weight: 600; }
+  .cart-item-info p { font-size: 13px; color: var(--text-secondary); }
+  .qty { display: flex; align-items: center; gap: 8px; }
+  .qty button {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 1px solid var(--border); background: none; color: var(--text);
+    cursor: pointer; font-size: 14px; line-height: 1; font-family: inherit;
+  }
+  .qty button:hover { border-color: var(--accent); color: var(--accent); }
+  .qty span { font-size: 14px; min-width: 16px; text-align: center; }
+  .cart-foot { padding: 20px 24px; border-top: 1px solid var(--border); }
+  .cart-total { display: flex; justify-content: space-between; font-size: 17px; margin-bottom: 14px; }
+  .cart-note { margin-top: 10px; font-size: 12px; color: var(--text-secondary); text-align: center; }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .btn:disabled:hover { background: var(--accent); }
+
   /* ===== 页脚 ===== */
   footer {
     background: var(--bg-alt); border-top: 1px solid var(--border);
@@ -241,9 +331,16 @@
     <ul class="nav-links">
       <li><a href="#services">店内服务</a></li>
       <li><a href="#today">Today at Apple</a></li>
+      <li><a href="#shop">选购产品</a></li>
       <li><a href="#stores">查找门店</a></li>
       <li><a href="#faq">常见问题</a></li>
     </ul>
+    <button class="cart-btn" id="cartBtn" aria-label="打开购物袋">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 7h12l1.5 13a1.5 1.5 0 0 1-1.5 1.7H6a1.5 1.5 0 0 1-1.5-1.7L6 7z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>
+      </svg>
+      <span class="cart-count" id="cartCount" hidden>0</span>
+    </button>
   </div>
 </nav>
 
@@ -446,8 +543,27 @@
   </div>
 </section>
 
+<!-- 选购产品 -->
+<section id="shop">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <h2>选购心仪的产品。</h2>
+      <p>店内热销产品一览，加入购物袋，到店即可体验并取货。</p>
+    </div>
+    <div class="shop-tabs reveal" id="shopTabs">
+      <button class="shop-tab active" data-cat="全部">全部</button>
+      <button class="shop-tab" data-cat="iPhone">iPhone</button>
+      <button class="shop-tab" data-cat="Mac">Mac</button>
+      <button class="shop-tab" data-cat="iPad">iPad</button>
+      <button class="shop-tab" data-cat="Watch">Watch</button>
+      <button class="shop-tab" data-cat="配件">配件</button>
+    </div>
+    <div class="products reveal" id="productGrid"></div>
+  </div>
+</section>
+
 <!-- 门店 -->
-<section id="stores">
+<section id="stores" class="alt-bg">
   <div class="section-inner">
     <div class="section-header reveal">
       <h2>查找你身边的 Apple Store。</h2>
@@ -542,6 +658,7 @@
     <ul class="footer-links">
       <li><a href="#services">店内服务</a></li>
       <li><a href="#today">Today at Apple</a></li>
+      <li><a href="#shop">选购产品</a></li>
       <li><a href="#stores">查找门店</a></li>
       <li><a href="#faq">常见问题</a></li>
     </ul>
@@ -549,6 +666,21 @@
     <p>Copyright © 2026 演示页面。保留所有权利。</p>
   </div>
 </footer>
+
+<!-- 购物袋抽屉 -->
+<div class="cart-overlay" id="cartOverlay" hidden></div>
+<aside class="cart-drawer" id="cartDrawer" aria-hidden="true" aria-label="购物袋">
+  <div class="cart-head">
+    <h3>购物袋</h3>
+    <button class="cart-close" id="cartClose" aria-label="关闭购物袋">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>合计</span><strong id="cartTotal">¥0</strong></div>
+    <button class="btn btn-primary" id="checkoutBtn" style="width:100%;">去结账</button>
+    <p class="cart-note">演示页面，不会产生真实订单。</p>
+  </div>
+</aside>
 
 <script>
   // 滚动入场动画
@@ -572,6 +704,141 @@
       answer.style.maxHeight = isOpen ? answer.scrollHeight + 'px' : '0';
     });
   });
+
+  // ===== 产品数据（演示价格） =====
+  const PRODUCTS = [
+    { id: 'iphone-17-pro', name: 'iPhone 17 Pro', desc: 'A19 Pro 芯片，专业级相机系统', price: 8999, cat: 'iPhone' },
+    { id: 'iphone-17', name: 'iPhone 17', desc: '全新设计，超长续航', price: 5999, cat: 'iPhone' },
+    { id: 'macbook-air', name: 'MacBook Air', desc: 'M4 芯片，轻薄便携', price: 7999, cat: 'Mac' },
+    { id: 'macbook-pro-14', name: 'MacBook Pro 14 英寸', desc: 'M4 Pro 芯片，为专业而生', price: 14999, cat: 'Mac' },
+    { id: 'ipad-pro', name: 'iPad Pro', desc: 'M4 芯片，超薄 OLED 屏幕', price: 8599, cat: 'iPad' },
+    { id: 'ipad-air', name: 'iPad Air', desc: 'M3 芯片，多彩轻盈', price: 4799, cat: 'iPad' },
+    { id: 'watch-s11', name: 'Apple Watch Series 11', desc: '健康监测，全天候显示', price: 2999, cat: 'Watch' },
+    { id: 'watch-ultra-3', name: 'Apple Watch Ultra 3', desc: '为极限探险打造', price: 6499, cat: 'Watch' },
+    { id: 'airpods-pro-3', name: 'AirPods Pro 3', desc: '主动降噪，自适应音频', price: 1899, cat: '配件' },
+    { id: 'airpods-4', name: 'AirPods 4', desc: '全新声学架构', price: 999, cat: '配件' },
+    { id: 'magsafe', name: 'MagSafe 充电器', desc: '磁吸无线充电，快速高效', price: 329, cat: '配件' },
+    { id: 'pencil-pro', name: 'Apple Pencil Pro', desc: '精准书写与绘画', price: 999, cat: '配件' },
+  ];
+  const ICONS = {
+    iPhone: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="20" y="8" width="24" height="48" rx="5"/><line x1="27" y1="13" x2="37" y2="13"/></svg>',
+    Mac: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="14" width="40" height="26" rx="3"/><path d="M8 46h48l-4-6H12z"/></svg>',
+    iPad: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><rect x="14" y="10" width="36" height="44" rx="5"/><line x1="28" y1="48" x2="36" y2="48"/></svg>',
+    Watch: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="18" width="24" height="28" rx="7"/><path d="M25 18v-8h14v8M25 46v8h14v-8"/></svg>',
+    配件: '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="22" r="7"/><path d="M24 29v16"/><circle cx="40" cy="22" r="7"/><path d="M40 29v16"/></svg>',
+  };
+
+  // ===== 产品渲染与筛选 =====
+  const productGrid = document.getElementById('productGrid');
+  const fmt = n => '¥' + n.toLocaleString('zh-CN');
+
+  function renderProducts(cat) {
+    productGrid.innerHTML = PRODUCTS
+      .filter(p => cat === '全部' || p.cat === cat)
+      .map(p => `
+        <div class="product">
+          <div class="product-icon">${ICONS[p.cat]}</div>
+          <h3>${p.name}</h3>
+          <p class="product-desc">${p.desc}</p>
+          <p class="price">${fmt(p.price)}</p>
+          <button class="add-btn" data-id="${p.id}">加入购物袋</button>
+        </div>`).join('');
+  }
+  renderProducts('全部');
+
+  document.querySelectorAll('.shop-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelector('.shop-tab.active').classList.remove('active');
+      tab.classList.add('active');
+      renderProducts(tab.dataset.cat);
+    });
+  });
+
+  // ===== 购物袋 =====
+  const CART_KEY = 'apple-store-cart';
+  let cart = {};
+  try { cart = JSON.parse(localStorage.getItem(CART_KEY)) || {}; } catch (e) { cart = {}; }
+
+  const cartCount = document.getElementById('cartCount');
+  const cartItems = document.getElementById('cartItems');
+  const cartTotal = document.getElementById('cartTotal');
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  const cartDrawer = document.getElementById('cartDrawer');
+  const cartOverlay = document.getElementById('cartOverlay');
+
+  function cartEntries() {
+    return Object.entries(cart)
+      .map(([id, qty]) => ({ p: PRODUCTS.find(x => x.id === id), qty }))
+      .filter(e => e.p && e.qty > 0);
+  }
+
+  function updateCart() {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    const entries = cartEntries();
+    const count = entries.reduce((s, e) => s + e.qty, 0);
+    cartCount.hidden = count === 0;
+    cartCount.textContent = count;
+    if (entries.length === 0) {
+      cartItems.innerHTML = '<p class="cart-empty">购物袋是空的。<br>去挑选一件心仪的产品吧。</p>';
+    } else {
+      cartItems.innerHTML = entries.map(({ p, qty }) => `
+        <div class="cart-item">
+          <div class="cart-item-info"><h4>${p.name}</h4><p>${fmt(p.price)}</p></div>
+          <div class="qty">
+            <button data-id="${p.id}" data-d="-1" aria-label="减少一件${p.name}">−</button>
+            <span>${qty}</span>
+            <button data-id="${p.id}" data-d="1" aria-label="增加一件${p.name}">+</button>
+          </div>
+        </div>`).join('');
+    }
+    cartTotal.textContent = fmt(entries.reduce((s, e) => s + e.p.price * e.qty, 0));
+    checkoutBtn.disabled = entries.length === 0;
+  }
+
+  productGrid.addEventListener('click', e => {
+    const btn = e.target.closest('.add-btn');
+    if (!btn) return;
+    cart[btn.dataset.id] = (cart[btn.dataset.id] || 0) + 1;
+    updateCart();
+    btn.textContent = '已加入 ✓';
+    setTimeout(() => { btn.textContent = '加入购物袋'; }, 1000);
+  });
+
+  cartItems.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-id]');
+    if (!btn) return;
+    const id = btn.dataset.id;
+    cart[id] = (cart[id] || 0) + Number(btn.dataset.d);
+    if (cart[id] <= 0) delete cart[id];
+    updateCart();
+  });
+
+  function openCart() {
+    cartDrawer.classList.add('open');
+    cartDrawer.setAttribute('aria-hidden', 'false');
+    cartOverlay.hidden = false;
+    requestAnimationFrame(() => cartOverlay.classList.add('show'));
+  }
+  function closeCart() {
+    cartDrawer.classList.remove('open');
+    cartDrawer.setAttribute('aria-hidden', 'true');
+    cartOverlay.classList.remove('show');
+    setTimeout(() => { cartOverlay.hidden = true; }, 300);
+  }
+  document.getElementById('cartBtn').addEventListener('click', openCart);
+  document.getElementById('cartClose').addEventListener('click', closeCart);
+  cartOverlay.addEventListener('click', closeCart);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && cartDrawer.classList.contains('open')) closeCart();
+  });
+
+  checkoutBtn.addEventListener('click', () => {
+    cart = {};
+    updateCart();
+    cartItems.innerHTML = '<p class="cart-empty">感谢选购！<br>这是演示页面，不会产生真实订单。</p>';
+  });
+
+  updateCart();
 </script>
 </body>
 </html>
